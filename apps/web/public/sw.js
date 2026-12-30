@@ -1,9 +1,10 @@
-const CACHE_NAME = 'mci-porto-static-v1';
+const CACHE_NAME = 'mci-porto-static-v2';
 const PRECACHE = [
   '/offline.html',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/icons/icon.svg',
   '/icons/apple-touch-icon.png',
 ];
 
