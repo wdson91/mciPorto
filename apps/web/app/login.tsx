@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { BookOpen, Church } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { Field } from '@mci/ui';
 import { api } from '@mci/api-client';
 import { Feedback, formData, useAction, type User } from './common';
@@ -11,7 +11,7 @@ export function Login({ onLogin }: { onLogin: (user: User) => void }) {
   return <main className="entry">
     <div className="entry-context">
       <div className="entry-glow" aria-hidden="true" />
-      <span className="mark"><Church size={23} aria-hidden="true" /></span>
+      <img className="entry-logo" src="/icons/logo-white.png" alt="MCI Porto" />
       <div><p>MCI Porto</p><h1>Agenda e<br />frequência</h1></div>
       <div className="entry-caption"><BookOpen size={17} aria-hidden="true" /> Área de trabalho da igreja</div>
     </div>

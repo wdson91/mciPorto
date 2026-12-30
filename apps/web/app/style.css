@@ -2834,6 +2834,51 @@ button, .button, a {
   }
 }
 
+/* ==================== MCI Porto Brand Logo Assets ==================== */
+
+.brand-mark-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-wordmark-mobile {
+  display: none;
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.fab-mark-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.entry-logo {
+  height: 54px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  align-self: flex-start;
+}
+
+@media (max-width: 650px) {
+  .brand-wordmark-mobile {
+    display: block;
+  }
+  .brand-desktop-mark,
+  .brand-desktop-copy {
+    display: none;
+  }
+  .entry-logo {
+    height: 44px;
+  }
+}
+
 /* Clean single-row birthday cards with right-aligned date pill */
 .birthday-list li {
   flex-wrap: nowrap;

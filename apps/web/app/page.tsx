@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, Bell, BookOpen, Cake, CalendarDays, Church, CircleUserRound, ClipboardList, Download, House, KeyRound, LogOut, Menu, Plus, Settings2, UserRound, UsersRound, X } from 'lucide-react';
+import { Activity, ArrowRight, ArrowUpRight, Bell, BookOpen, Cake, CalendarDays, CircleUserRound, ClipboardList, Download, House, KeyRound, LogOut, Menu, Plus, Settings2, UserRound, UsersRound, X } from 'lucide-react';
 import { api, ApiError } from '@mci/api-client';
 import { Field } from '@mci/ui';
 import { Admin } from './admin';
@@ -107,7 +107,11 @@ export default function Page() {
     <a className="skip" href="#content">Saltar para o conteúdo</a>
     <div className={menu ? 'mobile-backdrop visible' : 'mobile-backdrop'} aria-hidden="true" onClick={() => setMenu(false)} />
     <aside className="sidebar">
-      <button className="brand" onClick={() => navigate('home')}><span className="mark"><Church size={21} aria-hidden="true" /></span><span>MCI Porto<small>Agenda e frequência</small></span></button>
+      <button className="brand" onClick={() => navigate('home')}>
+        <img className="brand-wordmark-mobile" src="/icons/logo-dark.png" alt="MCI Porto" />
+        <span className="mark brand-desktop-mark"><img className="brand-mark-img" src="/icons/mark-dark.png" alt="" aria-hidden="true" /></span>
+        <span className="brand-desktop-copy">MCI Porto<small>Agenda e frequência</small></span>
+      </button>
       <div className="mobile-header-actions">
         <button type="button" className="mobile-bell" aria-label="Ver avisos" onClick={() => navigate('notices')}>
           <Bell size={18} aria-hidden="true" />
@@ -172,7 +176,12 @@ export default function Page() {
         onClick={() => navigate('home')}
       >
         <span className="tab-center-ring" aria-hidden="true">
-          <Church size={22} strokeWidth={2} />
+          <img
+            className="fab-mark-img"
+            src={screen === 'home' ? '/icons/mark-white.png' : '/icons/mark-dark.png'}
+            alt=""
+            aria-hidden="true"
+          />
         </span>
         <span className="tab-label">Painel</span>
       </button>
@@ -258,7 +267,7 @@ function ForcePasswordChange({ user, onChanged, onLogout }: { user: User; onChan
   return <main className="entry">
     <div className="entry-context">
       <div className="entry-glow" aria-hidden="true" />
-      <span className="mark"><Church size={23} aria-hidden="true" /></span>
+      <img className="entry-logo" src="/icons/logo-white.png" alt="MCI Porto" />
       <div><p>MCI Porto</p><h1>Agenda e<br />frequência</h1></div>
       <div className="entry-caption"><KeyRound size={17} aria-hidden="true" /> Primeiro acesso</div>
     </div>
