@@ -1,0 +1,11 @@
+services:
+  mongo:
+    ports:
+      - "127.0.0.1:27017:27017"
+  web:
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/mci_porto?replicaSet=rs0
+      MONGODB_DB: mci_porto
+    depends_on:
+      mongo:
+        condition: service_healthy

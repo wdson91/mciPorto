@@ -1,0 +1,38 @@
+name: mci-porto
+services:
+  mongo:
+    image: mongo:7
+    profiles: [local-db]
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}).ok }\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  web:
+    image: mci-porto-web:${MCI_RELEASE:-local}
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    init: true
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?}
+      MONGODB_DB: ${MONGODB_DB:-mci_porto}
+      JWT_SECRET: ${JWT_SECRET:?}
+      CRON_SECRET: ${CRON_SECRET:?}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-MCI Porto}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+volumes:
+  mongo-data:

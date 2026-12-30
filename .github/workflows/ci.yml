@@ -1,0 +1,21 @@
+name: Verificação
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      WEB_ORIGIN: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm test && pnpm audit --prod --audit-level high
+      - run: pnpm build
+      - run: docker build -f infra/Dockerfile -t mci-porto-web:ci .
