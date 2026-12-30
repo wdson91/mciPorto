@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto';
-import webpush from 'web-push';
+import * as webpushModule from 'web-push';
+
+const webpush: typeof webpushModule = (webpushModule as any).default?.generateVAPIDKeys
+  ? (webpushModule as any).default
+  : webpushModule;
 import { lisbonClock, requireThat, shift } from './domain';
 import { all, getReport } from './sheets';
 import { eligible } from './notifications';
@@ -21,11 +25,12 @@ export async function getOrCreateVapidKeys(store: Store): Promise<{ publicKey: s
   if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
     return { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY, subject };
   }
-  const existing = await store.read(state => state.settings.vapid, ['settings']);
+  const existing = await store.read(state => state.settings?.vapid, ['settings']);
   if (existing?.publicKey && existing?.privateKey) {
     return { publicKey: existing.publicKey, privateKey: existing.privateKey, subject };
   }
   return store.transaction(state => {
+    if (!state.settings) state.settings = Object.create(null);
     if (state.settings.vapid?.publicKey && state.settings.vapid?.privateKey) {
       return { publicKey: state.settings.vapid.publicKey, privateKey: state.settings.vapid.privateKey, subject };
     }

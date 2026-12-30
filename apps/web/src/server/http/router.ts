@@ -238,7 +238,7 @@ function jsonResponse(body: any, status = 200, extraHeaders?: Record<string, str
 function errorResponse(error: any) {
   const status = error instanceof RuleError ? error.status : 500;
   const requestId = randomUUID();
-  if (status >= 500) console.error('Falha interna', requestId, error?.code ?? error?.constructor?.name);
+  if (status >= 500) console.error('Falha interna', requestId, error?.code ?? error?.constructor?.name, error?.message ?? '');
   const defaults: Record<number, string> = {
     400: 'Pedido inválido.',
     404: 'Recurso não encontrado.',
